@@ -3,987 +3,927 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aab Khan — Tracker Showcase & Live Demos</title>
+  <title>Aab Khan Studio — Sales Tracker Systems &amp; Live Demos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --background: #f7f6fc;
-      --foreground: #141024;
-      --card: #ffffff;
-      --card-foreground: #141024;
-      --primary: #7c3aed;
-      --primary-hover: #6d28d9;
-      --primary-foreground: #ffffff;
-      --primary-glow: rgba(139, 92, 246, 0.16);
-      --secondary: #ede9fe;
-      --secondary-foreground: #3b1d82;
-      --muted: #f1effa;
-      --muted-foreground: #645c7d;
-      --border: #dfd9f2;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --radius: 14px;
+      --bg: #07060e;
+      --bg-elev: rgba(255, 255, 255, 0.045);
+      --glass: linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.02));
+      --glass-strong: rgba(13, 11, 24, 0.72);
+      --fg: #f5f3ff;
+      --muted: #a19bb8;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-hi: rgba(255, 255, 255, 0.28);
+      --accent: #8b5cf6;
+      --accent-2: #38bdf8;
+      --accent-3: #f472b6;
+      --accent-glow: rgba(139, 92, 246, 0.32);
+      --ok: #34d399;
+      --radius: 24px;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
+    html.light {
+      --bg: #f6f5fc;
+      --bg-elev: rgba(255, 255, 255, 0.65);
+      --glass: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.52));
+      --glass-strong: rgba(255, 255, 255, 0.76);
+      --fg: #120e24;
+      --muted: #5d5575;
+      --border: rgba(124, 58, 237, 0.14);
+      --border-hi: rgba(124, 58, 237, 0.32);
+      --shadow: 0 20px 50px rgba(76, 29, 149, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    /* Accent Themes */
+    [data-accent="cyan"] { --accent: #0ea5e9; --accent-2: #22d3ee; --accent-3: #818cf8; --accent-glow: rgba(14, 165, 233, 0.32); }
+    [data-accent="emerald"] { --accent: #10b981; --accent-2: #34d399; --accent-3: #38bdf8; --accent-glow: rgba(16, 185, 129, 0.30); }
+    [data-accent="rose"] { --accent: #f43f5e; --accent-2: #fb7185; --accent-3: #c084fc; --accent-glow: rgba(244, 63, 94, 0.30); }
+    [data-accent="amber"] { --accent: #f59e0b; --accent-2: #fbbf24; --accent-3: #fb7185; --accent-glow: rgba(245, 158, 11, 0.28); }
 
-    .dark {
-      --background: #080711;
-      --foreground: #f4f2ff;
-      --card: #110e1f;
-      --card-foreground: #f4f2ff;
-      --primary: #8b5cf6;
-      --primary-hover: #9f75ff;
-      --primary-foreground: #ffffff;
-      --primary-glow: rgba(139, 92, 246, 0.18);
-      --secondary: #1b1630;
-      --secondary-foreground: #e4ddff;
-      --muted: #161228;
-      --muted-foreground: #968eb3;
-      --border: #282145;
-      --success: #10b981;
-      --warning: #eab308;
-    }
-
-    /* Color Preset: Rose Quartz */
-    html[data-accent="rose"] {
-      --primary: #db2777;
-      --primary-hover: #be185d;
-      --primary-glow: rgba(236, 72, 153, 0.16);
-    }
-    html.dark[data-accent="rose"] {
-      --background: #0b0609;
-      --card: #160c12;
-      --primary: #ec4899;
-      --primary-hover: #f472b6;
-      --primary-glow: rgba(236, 72, 153, 0.18);
-      --secondary: #26131f;
-      --secondary-foreground: #fce7f3;
-      --muted: #1d0f18;
-      --muted-foreground: #ad8b9c;
-      --border: #361a2b;
-    }
-
-    /* Color Preset: Champagne Gold */
-    html[data-accent="gold"] {
-      --primary: #d97706;
-      --primary-hover: #b45309;
-      --primary-glow: rgba(245, 158, 11, 0.16);
-    }
-    html.dark[data-accent="gold"] {
-      --background: #090806;
-      --card: #14110c;
-      --primary: #f59e0b;
-      --primary-hover: #fbbf24;
-      --primary-glow: rgba(245, 158, 11, 0.18);
-      --secondary: #241e14;
-      --secondary-foreground: #fef3c7;
-      --muted: #1c1710;
-      --muted-foreground: #a89c87;
-      --border: #332a1b;
-    }
-
-    /* Color Preset: Emerald Luxe */
-    html[data-accent="emerald"] {
-      --primary: #059669;
-      --primary-hover: #047857;
-      --primary-glow: rgba(16, 185, 129, 0.16);
-    }
-    html.dark[data-accent="emerald"] {
-      --background: #050b09;
-      --card: #0c1713;
-      --primary: #10b981;
-      --primary-hover: #34d399;
-      --primary-glow: rgba(16, 185, 129, 0.18);
-      --secondary: #132620;
-      --secondary-foreground: #d1fae5;
-      --muted: #0f1e19;
-      --muted-foreground: #84a99c;
-      --border: #1d382f;
-    }
-
-    /* Color Preset: Velvet Maroon */
-    html[data-accent="maroon"] {
-      --primary: #801b2a;
-      --primary-hover: #681421;
-      --primary-glow: rgba(158, 42, 59, 0.16);
-    }
-    html.dark[data-accent="maroon"] {
-      --background: #0a0608;
-      --card: #130b0e;
-      --primary: #9e2a3b;
-      --primary-hover: #b83246;
-      --primary-glow: rgba(158, 42, 59, 0.18);
-      --secondary: #211217;
-      --secondary-foreground: #f2dce0;
-      --muted: #1b0f14;
-      --muted-foreground: #9e878e;
-      --border: #2b161d;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--background);
-      color: var(--foreground);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      overflow-x: hidden;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Top Header */
-    .top-bar {
+    /* Ambient Mirror Aurora Background */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.42;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    html.light .orb { opacity: 0.24; }
+    .orb.o1 { width: 42vw; height: 42vw; left: -10vw; top: -12vw; background: var(--accent); }
+    .orb.o2 { width: 38vw; height: 38vw; right: -8vw; top: 8vh; background: var(--accent-2); animation-delay: -6s; }
+    .orb.o3 { width: 34vw; height: 34vw; left: 28vw; bottom: -14vw; background: var(--accent-3); animation-delay: -11s; }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(4vw, 3vh) scale(1.12); }
+    }
+    .dot-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 35%, transparent 100%);
+    }
+    html.light .dot-grid { background-image: radial-gradient(rgba(76,29,149,0.10) 1px, transparent 1px); }
+
+    /* Glass Base + Moving Mirror Glint */
+    .glass {
+      position: relative;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .3s cubic-bezier(.22,1,.36,1), border-color .3s ease, box-shadow .3s ease;
+    }
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 28%, rgba(255,255,255,0.14) 46%, transparent 62%);
+      transform: translateX(-130%);
+      transition: transform .8s cubic-bezier(.22,1,.36,1);
+      pointer-events: none;
+    }
+    .glass.lift:hover { transform: translateY(-5px); border-color: var(--border-hi); box-shadow: 0 28px 70px rgba(0,0,0,.48), 0 0 0 1px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,.32); }
+    .glass.lift:hover::before { transform: translateX(130%); }
+
+    /* Floating Pill Nav */
+    .nav-wrap {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    nav.pill-nav {
+      pointer-events: auto;
       display: flex;
       align-items: center;
+      gap: 10px;
+      padding: 8px 10px 8px 18px;
+      border-radius: 999px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.22);
+      max-width: 1120px;
+      width: 100%;
       justify-content: space-between;
-      padding: 14px 28px;
-      border-bottom: 1px solid var(--border);
-      background-color: var(--card);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      flex-wrap: wrap;
-      gap: 12px;
     }
-
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .brand-logo {
-      font-family: 'Great Vibes', cursive;
-      font-size: 32px;
-      font-weight: 400;
-      color: var(--primary);
-      line-height: 1;
-    }
-
-    .brand-tag {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--primary-glow);
-      color: var(--primary);
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .palette-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--secondary);
-      border: 1px solid var(--border);
-      font-size: 11px;
-      color: var(--muted-foreground);
-    }
-
-    .swatch-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--foreground);
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .swatch-btn:hover {
-      background: var(--card);
-    }
-
-    .swatch-btn.active {
-      background: var(--card);
-      border-color: var(--primary);
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    .swatch-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--secondary);
-      color: var(--foreground);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Hero Section */
-    .hero {
-      text-align: center;
-      padding: 26px 20px 12px;
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .hero-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: 48px;
-      font-weight: 400;
-      color: var(--foreground);
-      line-height: 1.05;
-      margin-bottom: 4px;
-    }
-
-    .hero-title {
-      font-size: 21px;
+      gap: 9px;
+      font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 15px;
+      color: var(--fg);
+      text-decoration: none;
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
-
-    .hero-sub {
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 14px var(--accent);
+    }
+    .nav-links { display: flex; gap: 4px; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
       font-size: 13px;
-      color: var(--muted-foreground);
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.5;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      transition: all .2s ease;
     }
-
-    /* Quick 1/1 Switcher Pills */
-    .quick-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 14px auto 4px;
-      padding: 0 16px;
+    .nav-links a:hover { color: var(--fg); background: rgba(255,255,255,0.08); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .swatches { display: flex; gap: 5px; align-items: center; padding: 4px 7px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+    .sw { width: 13px; height: 13px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform .18s ease; }
+    .sw:hover { transform: scale(1.22); }
+    .sw.active { border-color: #fff; transform: scale(1.15); }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--fg);
+      cursor: pointer;
+      display: grid; place-items: center;
+      font-size: 15px;
+      transition: all .2s ease;
     }
+    .icon-btn:hover { background: rgba(255,255,255,0.14); border-color: var(--border-hi); }
 
-    .quick-pill {
+    /* Buttons */
+    .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 7px 15px;
+      padding: 12px 22px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 500;
-      text-decoration: none;
-      color: var(--foreground);
-      background: var(--card);
-      border: 1px solid var(--border);
-      transition: all 0.15s ease;
-    }
-
-    .quick-pill:hover {
-      border-color: var(--primary);
-      background: var(--primary-glow);
-    }
-
-    .quick-pill strong {
-      color: var(--primary);
       font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all .22s cubic-bezier(.22,1,.36,1);
+      white-space: nowrap;
     }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 10px 28px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,.38);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,.55); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      color: var(--fg);
+      border-color: var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: var(--border-hi); transform: translateY(-2px); }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
 
-    /* Cards Container */
-    .plans-container {
-      max-width: 1240px;
-      width: 100%;
-      margin: 14px auto 36px;
-      padding: 0 24px;
+    /* Layout Container */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    section { padding: 76px 0; }
+
+    /* Hero */
+    .hero { padding: 148px 0 64px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 15px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      backdrop-filter: blur(14px); color: var(--fg);
+      margin-bottom: 24px;
+    }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 12px var(--ok); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.85); } }
+
+    h1.hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      max-width: 980px;
+      margin: 0 auto 22px;
+    }
+    h1.hero-title .serif {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 34px;
+    }
+    .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+
+    /* Stats Strip */
+    .stats-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 780px;
+      margin: 0 auto;
     }
-
-    @media (max-width: 1100px) {
-      .plans-container {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .stat-pill { padding: 20px 18px; border-radius: 20px; text-align: center; }
+    .stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--fg), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
+    .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
 
-    @media (max-width: 640px) {
-      .plans-container {
-        grid-template-columns: 1fr;
-      }
-      .hero-script {
-        font-size: 40px;
-      }
+    /* Infinite Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(12px);
+      margin: 18px 0;
     }
-
-    .plan-card {
-      background: var(--card);
+    .marquee-track {
+      display: flex; gap: 16px; width: max-content;
+      animation: scroll 32s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .m-chip {
+      padding: 8px 18px; border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 18px;
+      background: var(--bg-elev);
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+      color: var(--fg);
+    }
+
+    /* Section Headings */
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+    .sec-tag {
+      font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent-2); margin-bottom: 10px; display: block;
+    }
+    .sec-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 700; letter-spacing: -0.035em; line-height: 1.08;
+      margin-bottom: 12px;
+    }
+    .sec-desc { color: var(--muted); font-size: 15.5px; }
+
+    /* Notty Studio Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .b-card { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; }
+    .b-7 { grid-column: span 7; }
+    .b-5 { grid-column: span 5; }
+    .b-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .b-card p { color: var(--muted); font-size: 14px; max-width: 440px; }
+    .mini-bars { display: flex; align-items: flex-end; gap: 10px; height: 92px; margin-top: 22px; }
+    .mini-bars span {
+      flex: 1; border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(180deg, var(--accent-2), var(--accent));
+      opacity: .9;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+    .mini-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.06);
+    }
+    .pill.ok { border-color: rgba(52,211,153,.4); background: rgba(52,211,153,.14); color: #6ee7b7; }
+    .pill.warn { border-color: rgba(251,191,36,.4); background: rgba(251,191,36,.14); color: #fde68a; }
+    .pill.sold { border-color: rgba(244,114,182,.4); background: rgba(244,114,182,.14); color: #f9a8d4; }
+    html.light .pill.ok { color: #047857; }
+    html.light .pill.warn { color: #b45309; }
+    html.light .pill.sold { color: #be185d; }
+
+    /* Pricing / Demos Grid */
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .tier {
+      padding: 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-
-    .plan-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary);
-      box-shadow: 0 14px 34px -12px var(--primary-glow);
+    .tier.featured {
+      border-color: rgba(139, 92, 246, 0.55);
+      box-shadow: 0 24px 64px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,.35);
     }
-
-    .plan-card.featured {
-      border-color: var(--primary);
-      background: linear-gradient(180deg, var(--primary-glow) 0%, var(--card) 42%);
+    .tier-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .tier-badge {
+      font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(139,92,246,.28), rgba(56,189,248,.24));
+      border: 1px solid var(--border-hi);
     }
+    .tier-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .tier-price { display: flex; align-items: baseline; gap: 10px; margin: 12px 0 10px; }
+    .tier-price .now { font-family: 'Space Grotesk', sans-serif; font-size: 2.7rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+    .tier-price .was { color: var(--muted); text-decoration: line-through; font-size: 1rem; font-weight: 600; }
+    .tier-price .once { font-size: 12px; color: var(--ok); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .tier-desc { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .feat-list { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; }
+    .feat-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.8px; }
+    .chk {
+      width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%;
+      background: rgba(52,211,153,.16); color: var(--ok);
+      display: grid; place-items: center; font-size: 11px; font-weight: 800; margin-top: 1px;
+    }
+    .new-tag {
+      font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-3)); color: #fff; margin-right: 5px;
+      vertical-align: middle;
+    }
+    .tier-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tier-actions .btn { flex: 1; min-width: 150px; }
 
-    .plan-badge {
-      display: inline-flex;
-      align-self: flex-start;
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--secondary);
-      color: var(--secondary-foreground);
+    /* Embedded Live Browser Preview */
+    .preview-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
+    .ptab {
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--muted);
+      cursor: pointer; transition: all .2s ease; backdrop-filter: blur(12px);
+    }
+    .ptab:hover { color: var(--fg); border-color: var(--border-hi); }
+    .ptab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+    .browser-frame { border-radius: 26px; overflow: hidden; }
+    .browser-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 18px;
+      background: rgba(255,255,255,0.05);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #fb7185; }
+    .dots i:nth-child(2) { background: #fbbf24; }
+    .dots i:nth-child(3) { background: #34d399; }
+    .url-bar {
+      flex: 1; min-width: 180px; text-align: center;
+      font-size: 12px; color: var(--muted); font-weight: 600;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(0,0,0,0.22); border: 1px solid var(--border);
+    }
+    html.light .url-bar { background: rgba(255,255,255,0.65); }
+    .frame-body { display: flex; justify-content: center; background: rgba(0,0,0,0.18); }
+    .frame-body iframe {
+      width: 100%; height: 680px; border: 0; display: block;
+      transition: width .35s cubic-bezier(.22,1,.36,1);
+      background: #0a0814;
+    }
+    .frame-body.mobile iframe { width: 410px; max-width: 100%; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+
+    /* Comparison Matrix */
+    .table-wrap { overflow-x: auto; padding: 6px; }
+    table { width: 100%; border-collapse: collapse; min-width: 660px; }
+    th, td { padding: 15px 16px; text-align: center; font-size: 13.8px; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; font-weight: 600; }
+    thead th { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--fg); }
+    tbody tr:last-child td { border-bottom: 0; }
+    .yes { color: var(--ok); font-weight: 800; font-size: 16px; }
+    .no { color: var(--muted); opacity: .45; }
+
+    /* Process */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { padding: 28px; }
+    .step-num {
+      font-family: 'Instrument Serif', serif; font-style: italic;
+      font-size: 2.6rem; line-height: 1;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
       margin-bottom: 10px;
     }
+    .step h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 14px; }
 
-    .plan-card.featured .plan-badge {
-      background: var(--primary);
-      color: #fff;
+    /* FAQ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+    details.faq { padding: 18px 22px; cursor: pointer; }
+    details.faq summary {
+      list-style: none; font-weight: 700; font-size: 15px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
     }
+    details.faq summary::after { content: "+"; font-size: 22px; color: var(--accent-2); transition: transform .2s ease; }
+    details.faq[open] summary::after { transform: rotate(45deg); }
+    details.faq p { color: var(--muted); font-size: 14px; margin-top: 12px; line-height: 1.65; }
 
-    .plan-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--foreground);
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-
-    .plan-price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 4px;
-      margin: 6px 0 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .plan-currency {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--primary);
-    }
-
-    .plan-price {
-      font-size: 34px;
-      font-weight: 700;
-      color: var(--foreground);
-      line-height: 1;
-    }
-
-    .plan-old-price {
-      font-size: 14px;
-      color: var(--muted-foreground);
-      text-decoration: line-through;
-      margin-left: 6px;
-      font-weight: 500;
-    }
-
-    .plan-save-tag {
-      margin-left: auto;
-      font-size: 10px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--success);
-    }
-
-    .plan-desc {
-      font-size: 12px;
-      color: var(--muted-foreground);
-      line-height: 1.5;
-      margin-bottom: 14px;
-      min-height: 52px;
-    }
-
-    .feature-list {
-      list-style: none;
-      margin-bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .feature-list li {
-      font-size: 12px;
-      color: var(--foreground);
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      line-height: 1.45;
-    }
-
-    .feature-check {
-      color: var(--primary);
-      font-weight: 700;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .feature-plus {
-      background: var(--primary-glow);
-      color: var(--primary);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 10px;
-      margin-right: 4px;
-    }
-
-    .plan-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: auto;
-    }
-
-    .btn-demo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: var(--primary-foreground);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .btn-demo:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-preview {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      height: 34px;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--muted-foreground);
-      font-size: 12px;
-      font-weight: 500;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-preview:hover {
-      color: var(--foreground);
-      border-color: var(--primary);
-      background: var(--secondary);
-    }
-
-    /* Inline Live Preview Section */
-    .preview-section {
-      max-width: 1240px;
-      width: 100%;
-      margin: 0 auto 60px;
-      padding: 0 24px;
-      display: none;
-    }
-
-    .preview-section.active {
-      display: block;
-    }
-
-    .preview-frame-card {
-      background: var(--card);
-      border: 1px solid var(--primary);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.6);
-    }
-
-    .preview-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 18px;
-      background: var(--secondary);
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .preview-title {
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .preview-iframe {
-      width: 100%;
-      height: 760px;
-      border: none;
-      background: var(--background);
-    }
-
-    .footer {
-      margin-top: auto;
+    /* Closing CTA */
+    .closing {
+      padding: 64px 32px;
       text-align: center;
-      padding: 20px;
-      font-size: 12px;
-      color: var(--muted-foreground);
+      margin: 24px 0 40px;
+    }
+    .closing h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4.8vw, 3.6rem);
+      font-weight: 700; letter-spacing: -0.04em; line-height: 1.05;
+      margin-bottom: 14px;
+    }
+    .closing p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; font-size: 15.5px; }
+
+    footer {
+      text-align: center; padding: 26px 0 48px;
+      color: var(--muted); font-size: 13px;
       border-top: 1px solid var(--border);
     }
+
+    /* Top Scroll Progress Hairline */
+    #scrollProg {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 90;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      box-shadow: 0 0 12px var(--accent-glow);
+      pointer-events: none; transition: width .08s linear;
+    }
+    /* Interactive Cursor Spotlight on Glass Cards */
+    .glass.lift { --mx: 50%; --my: 50%; }
+    .glass.lift::after {
+      content: "";
+      position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255,255,255,0.12), transparent 60%);
+      opacity: 0; transition: opacity .35s ease;
+    }
+    .glass.lift:hover::after { opacity: 1; }
+    /* Smooth Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .nav-links, .swatches { display: none; }
+      .b-7, .b-5 { grid-column: span 12; }
+      .tiers, .steps { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: 1fr; }
+      .hero { padding-top: 118px; }
+      .frame-body iframe { height: 560px; }
+    }
   </style>
-
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style id="ai-mirror-glass">
-  :root {
-    --mg-c1: #8b5cf6; --mg-c2: #38bdf8; --mg-c3: #f472b6;
-    --primary: #8b5cf6 !important;
-    --primary-hover: #38bdf8 !important;
-    --primary-glow: #8b5cf64a !important;
-    --radius: 20px !important;
-  }
-  [data-mg-theme="cyan"]     { --primary:#0ea5e9!important; --mg-c1:#0ea5e9; --mg-c2:#6366f1; --mg-c3:#22d3ee; }
-  [data-mg-theme="violet"]   { --primary:#8b5cf6!important; --mg-c1:#8b5cf6; --mg-c2:#ec4899; --mg-c3:#38bdf8; }
-  [data-mg-theme="emerald"]  { --primary:#10b981!important; --mg-c1:#10b981; --mg-c2:#06b6d4; --mg-c3:#34d399; }
-  [data-mg-theme="gold"]     { --primary:#f59e0b!important; --mg-c1:#f59e0b; --mg-c2:#a855f7; --mg-c3:#fbbf24; }
-  [data-mg-theme="rose"]     { --primary:#f43f5e!important; --mg-c1:#f43f5e; --mg-c2:#fb923c; --mg-c3:#c084fc; }
-  [data-mg-theme="midnight"] { --primary:#6366f1!important; --mg-c1:#6366f1; --mg-c2:#22d3ee; --mg-c3:#a855f7; }
-
-  body {
-    font-family: 'Plus Jakarta Sans', 'Poppins', system-ui, -apple-system, sans-serif !important;
-    background-attachment: fixed !important;
-  }
-  h1, h2, h3, .kpi-value, .stat-value, .brand-title, .page-title, .profile-name {
-    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
-    letter-spacing: -0.028em !important;
-  }
-  .center-script {
-    font-family: 'Instrument Serif', serif !important;
-    font-style: italic !important;
-    background: linear-gradient(120deg, var(--mg-c1), var(--mg-c2), var(--mg-c3)) !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    color: transparent !important;
-  }
-  html.dark body, body.dark {
-    background-color: #06050d !important;
-    background-image:
-      radial-gradient(62rem 40rem at 8% 4%, color-mix(in srgb, var(--mg-c1) 28%, transparent), transparent 56%),
-      radial-gradient(52rem 38rem at 92% 10%, color-mix(in srgb, var(--mg-c2) 22%, transparent), transparent 54%),
-      radial-gradient(48rem 34rem at 52% 96%, color-mix(in srgb, var(--mg-c3) 16%, transparent), transparent 56%),
-      radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px) !important;
-    background-size: auto, auto, auto, 28px 28px !important;
-  }
-  html:not(.dark) body {
-    background-image:
-      radial-gradient(56rem 38rem at 8% 6%, color-mix(in srgb, var(--mg-c1) 15%, transparent), transparent 58%),
-      radial-gradient(48rem 34rem at 92% 10%, color-mix(in srgb, var(--mg-c2) 13%, transparent), transparent 55%),
-      radial-gradient(44rem 32rem at 50% 96%, color-mix(in srgb, var(--mg-c3) 10%, transparent), transparent 58%) !important;
-  }
-  header, nav, .topbar, .top-bar, .navbar, .sidebar {
-    backdrop-filter: blur(26px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
-    border-color: rgba(255,255,255,0.14) !important;
-  }
-  html.dark header, html.dark .topbar, html.dark .top-bar, html.dark .sidebar {
-    background: rgba(11, 10, 24, 0.64) !important;
-  }
-  .card, .kpi-card, .stat-card, .panel, .chart-card, .table-card, .modal-card, .modal-content,
-  .summary-card, .slot-card, .account-card, .profile-card, .login-card, [class*="card"]:not(button):not(.btn) {
-    position: relative;
-    overflow: hidden;
-    backdrop-filter: blur(24px) saturate(175%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(175%) !important;
-    border-radius: 20px !important;
-    --mx: 50%; --my: 50%;
-    transition: transform .26s cubic-bezier(.22,1,.36,1), box-shadow .26s ease, border-color .26s ease !important;
-  }
-  html.dark .card, html.dark .kpi-card, html.dark .stat-card, html.dark .panel,
-  html.dark .chart-card, html.dark .table-card, html.dark .modal-card, html.dark .modal-content,
-  html.dark .summary-card, html.dark .slot-card, html.dark .account-card, html.dark .profile-card, html.dark .login-card {
-    background: linear-gradient(145deg, rgba(255,255,255,0.095), rgba(255,255,255,0.022)) !important;
-    border: 1px solid rgba(255,255,255,0.13) !important;
-    box-shadow: 0 14px 40px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.24) !important;
-  }
-  html:not(.dark) .card, html:not(.dark) .kpi-card, html:not(.dark) .stat-card,
-  html:not(.dark) .panel, html:not(.dark) .chart-card, html:not(.dark) .table-card,
-  html:not(.dark) .modal-card, html:not(.dark) .summary-card, html:not(.dark) .account-card,
-  html:not(.dark) .profile-card, html:not(.dark) .login-card {
-    background: linear-gradient(145deg, rgba(255,255,255,0.88), rgba(255,255,255,0.54)) !important;
-    border: 1px solid rgba(255,255,255,0.88) !important;
-    box-shadow: 0 12px 34px rgba(15,23,42,0.08), inset 0 1px 0 rgba(255,255,255,0.98) !important;
-  }
-  .kpi-card::before, .stat-card::before, .account-card::before, .slot-card::before, .profile-card::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(115deg, transparent 28%, rgba(255,255,255,0.15) 46%, transparent 62%);
-    transform: translateX(-130%); transition: transform .78s cubic-bezier(.22,1,.36,1);
-  }
-  .kpi-card::after, .stat-card::after, .account-card::after, .slot-card::after, .profile-card::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: radial-gradient(280px circle at var(--mx) var(--my), rgba(255,255,255,0.15), transparent 62%);
-    opacity: 0; transition: opacity .3s ease;
-  }
-  .kpi-card:hover::before, .stat-card:hover::before, .account-card:hover::before, .slot-card:hover::before, .profile-card:hover::before { transform: translateX(130%); }
-  .kpi-card:hover::after, .stat-card:hover::after, .account-card:hover::after, .slot-card:hover::after, .profile-card:hover::after { opacity: 1; }
-  .kpi-card:hover, .stat-card:hover, .account-card:hover, .slot-card:hover, .profile-card:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--mg-c1) 58%, transparent) !important;
-    box-shadow: 0 22px 52px rgba(0,0,0,0.42), 0 0 0 1px color-mix(in srgb, var(--mg-c1) 30%, transparent), inset 0 1px 0 rgba(255,255,255,0.34) !important;
-  }
-  button.btn-primary, .btn-primary, button[type="submit"] {
-    background: linear-gradient(135deg, var(--mg-c1), var(--mg-c2)) !important;
-    border: 1px solid rgba(255,255,255,0.28) !important;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--mg-c1) 38%, transparent), inset 0 1px 0 rgba(255,255,255,0.38) !important;
-    border-radius: 999px !important;
-    color: #fff !important;
-    font-weight: 700 !important;
-    transition: transform .2s ease, box-shadow .2s ease !important;
-  }
-  button.btn-primary:hover, .btn-primary:hover, button[type="submit"]:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 32px color-mix(in srgb, var(--mg-c1) 50%, transparent), inset 0 1px 0 rgba(255,255,255,0.52) !important;
-  }
-  input:focus, select:focus, textarea:focus {
-    border-color: var(--mg-c1) !important;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--mg-c1) 24%, transparent) !important;
-    outline: none !important;
-  }
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--mg-c1) 46%, transparent); border-radius: 999px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  @keyframes mgFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-  .kpi-card, .stat-card, .profile-card { animation: mgFadeUp .55s cubic-bezier(.22,1,.36,1) both; }
-  #mg-palette {
-    position: fixed; right: 16px; bottom: 16px; z-index: 9999;
-    display: flex; align-items: center; gap: 6px; padding: 7px 11px;
-    border-radius: 999px; background: rgba(12,11,24,0.76);
-    border: 1px solid rgba(255,255,255,0.20);
-    backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.48);
-  }
-  #mg-palette button { width: 15px; height: 15px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; transition: transform .18s ease; }
-  #mg-palette button:hover { transform: scale(1.25); }
-  #mg-palette button.active { border-color: #fff; transform: scale(1.18); }
-  @media (prefers-reduced-motion: reduce) {
-    .kpi-card::before, .stat-card::before, .profile-card::before { display: none !important; }
-  }
-</style>
 </head>
 <body>
+  <div id="scrollProg"></div>
+  <div class="aurora"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+  <div class="dot-grid"></div>
 
-  <header class="top-bar">
-    <a href="index.html" class="brand">
-      <span class="brand-logo">Aab Khan</span>
-      <span class="brand-tag">Demo Hub</span>
-    </a>
-    <div class="top-actions">
-      <div class="palette-bar">
-        <span>Color:</span>
-        <button type="button" class="swatch-btn active" data-swatch="violet" onclick="setAccent('violet')"><span class="swatch-dot" style="background:#8b5cf6;"></span>Violet</button>
-        <button type="button" class="swatch-btn" data-swatch="rose" onclick="setAccent('rose')"><span class="swatch-dot" style="background:#ec4899;"></span>Rose</button>
-        <button type="button" class="swatch-btn" data-swatch="gold" onclick="setAccent('gold')"><span class="swatch-dot" style="background:#f59e0b;"></span>Gold</button>
-        <button type="button" class="swatch-btn" data-swatch="emerald" onclick="setAccent('emerald')"><span class="swatch-dot" style="background:#10b981;"></span>Emerald</button>
-        <button type="button" class="swatch-btn" data-swatch="maroon" onclick="setAccent('maroon')"><span class="swatch-dot" style="background:#9e2a3b;"></span>Maroon</button>
+  <!-- Floating Pill Navigation -->
+  <div class="nav-wrap">
+    <nav class="pill-nav">
+      <a href="#top" class="brand"><span class="brand-dot"></span> Aab Khan Studio</a>
+      <div class="nav-links">
+        <a href="#features">Highlights</a>
+        <a href="#demos">Demos &amp; Pricing</a>
+        <a href="#preview">Live Preview</a>
+        <a href="#compare">Compare</a>
+        <a href="#faq">FAQ</a>
       </div>
-      <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light Mode">
-        <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-      </button>
+      <div class="nav-right">
+        <div class="swatches" title="Accent color">
+          <button class="sw active" style="background:#8b5cf6" data-set="violet" aria-label="Violet"></button>
+          <button class="sw" style="background:#0ea5e9" data-set="cyan" aria-label="Cyan"></button>
+          <button class="sw" style="background:#10b981" data-set="emerald" aria-label="Emerald"></button>
+          <button class="sw" style="background:#f43f5e" data-set="rose" aria-label="Rose"></button>
+          <button class="sw" style="background:#f59e0b" data-set="amber" aria-label="Amber"></button>
+        </div>
+        <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light">☀️</button>
+        <a href="https://t.me/itsmeaab" target="_blank" class="btn btn-primary btn-sm">Order ↗</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <header id="top" class="hero container">
+    <div class="eyebrow"><span class="pulse"></span> Interactive Live Demos • Updated w/ Receipt Proof</div>
+    <h1 class="hero-title">Run your shop like a <span class="serif">studio</span> — track every peso.</h1>
+    <p class="hero-sub">Four sleek, pre-loaded Sales, Inventory, Profile-Slot &amp; Salary web dashboards built for digital sellers. Click any tier below to test live before you order.</p>
+    <div class="hero-cta">
+      <a href="#demos" class="btn btn-primary">Explore 4 Live Demos ↓</a>
+      <a href="sales-inventory-slot-salary.html" class="btn btn-ghost">Launch All-in-One (₱200) →</a>
+    </div>
+    <div class="stats-strip">
+      <div class="glass stat-pill"><div class="stat-val">4</div><div class="stat-lbl">Complete Tracker Tiers</div></div>
+      <div class="glass stat-pill"><div class="stat-val">₱80–₱200</div><div class="stat-lbl">Launch Promo Pricing</div></div>
+      <div class="glass stat-pill"><div class="stat-val">100%</div><div class="stat-lbl">Receipt Proof Built-In</div></div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-script">Aab Khan</div>
-    <h1 class="hero-title">Choose a Tracker System to Demo</h1>
-    <p class="hero-sub">
-      Explore each 1-on-1 interactive demo below. Every version comes pre-loaded with sample data so you can test adding sales, computing salaries, tracking inventory, and managing profile slots.
-    </p>
+  <!-- Infinite Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="m-chip">🧾 Buyer Receipt Photo Upload</span>
+      <span class="m-chip">👥 Auto Salary Commission Brackets</span>
+      <span class="m-chip">📦 Live Account Inventory</span>
+      <span class="m-chip">🎟️ Profile 1–5+ Slot Tracker</span>
+      <span class="m-chip">🔀 Shared 1/2 &amp; 2/2 Slots</span>
+      <span class="m-chip">📊 Daily &amp; Monthly Profit Charts</span>
+      <span class="m-chip">⚡ One-Click CSV Backup</span>
+      <span class="m-chip">🌙 Dark &amp; Light Glass UI</span>
+      <span class="m-chip">🧾 Buyer Receipt Photo Upload</span>
+      <span class="m-chip">👥 Auto Salary Commission Brackets</span>
+      <span class="m-chip">📦 Live Account Inventory</span>
+      <span class="m-chip">🎟️ Profile 1–5+ Slot Tracker</span>
+      <span class="m-chip">🔀 Shared 1/2 &amp; 2/2 Slots</span>
+      <span class="m-chip">📊 Daily &amp; Monthly Profit Charts</span>
+      <span class="m-chip">⚡ One-Click CSV Backup</span>
+      <span class="m-chip">🌙 Dark &amp; Light Glass UI</span>
+    </div>
+  </div>
 
-    <div class="quick-tabs">
-      <a href="sales-tracker.html" class="quick-pill">1. Sales Tracker Only <strong>₱80</strong></a>
-      <a href="sales-salary.html" class="quick-pill">2. Sales + Salary <strong>₱120</strong></a>
-      <a href="sales-inventory-salary.html" class="quick-pill">3. Sales, Inventory & Salary <strong>₱160</strong></a>
-      <a href="sales-inventory-slot-salary.html" class="quick-pill">4. Sales, Inventory, Slot & Salary <strong>₱200</strong></a>
+  <!-- Bento Highlights -->
+  <section id="features" class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Designed for Digital Sellers</span>
+      <h2 class="sec-title">Everything your spreadsheet couldn't do.</h2>
+      <p class="sec-desc">Built specifically for PH subscription shops, Netflix/Disney+ profile resellers, and multi-admin teams.</p>
+    </div>
+    <div class="bento">
+      <div class="glass lift b-card b-7">
+        <div>
+          <h3>Real-Time Profit &amp; Revenue Pulse</h3>
+          <p>Instant daily, weekly, and monthly net profit calculations with automatic capital deduction and clean interactive charts.</p>
+        </div>
+        <div class="mini-bars">
+          <span style="height:36%"></span><span style="height:54%"></span><span style="height:48%"></span>
+          <span style="height:72%"></span><span style="height:64%"></span><span style="height:88%"></span>
+          <span style="height:100%"></span>
+        </div>
+      </div>
+      <div class="glass lift b-card b-5">
+        <div>
+          <h3>🧾 Buyer Receipt Proof Built-In</h3>
+          <p>Upload and preview GCash / Maya payment screenshots directly inside every sale — no more digging through Telegram channels.</p>
+        </div>
+        <div class="mini-pills">
+          <span class="pill ok">✓ GCash #9284 Verified</span>
+          <span class="pill ok">✓ Maya Receipt Attached</span>
+          <span class="pill">1-Click Lightbox Viewer</span>
+        </div>
+      </div>
+      <div class="glass lift b-card b-5">
+        <div>
+          <h3>Auto Salary &amp; Commission Splits</h3>
+          <p>Assign staff roles and let the tracker compute payouts automatically using your exact commission brackets.</p>
+        </div>
+        <div class="mini-pills">
+          <span class="pill ok">Owner Net: ₱1,480</span>
+          <span class="pill warn">Staff Cut (20%): ₱370</span>
+        </div>
+      </div>
+      <div class="glass lift b-card b-7">
+        <div>
+          <h3>Entertainment Profile &amp; Shared Slot Matrix</h3>
+          <p>Track Netflix, Disney+, and Prime accounts profile-by-profile — even shared profiles sold as Slot 1/2 &amp; 2/2. Zero double-drops.</p>
+        </div>
+        <div class="mini-pills">
+          <span class="pill sold">P1 · Sold (@mika)</span>
+          <span class="pill warn">P2 · Shared 1/2 Open</span>
+          <span class="pill ok">P3 · Available</span>
+          <span class="pill ok">P4 · Available</span>
+          <span class="pill sold">P5 · Sold (@kael)</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <main class="plans-container">
-    <!-- TIER 1: 80 -->
-    <div class="plan-card">
-      <div>
-        <span class="plan-badge">Tier 1 • Solo Starter</span>
-        <h2 class="plan-name">Sales Tracker Only</h2>
-        <div class="plan-price-row">
-          <span class="plan-currency">₱</span>
-          <span class="plan-price">80</span>
-          <span class="plan-old-price">₱100</span>
-          <span class="plan-save-tag">STARTER</span>
-        </div>
-        <p class="plan-desc">
-          More on personal tracker — clean, fast personal sales, capital, and net profit tracking for solo sellers.
-        </p>
-        <ul class="feature-list">
-          <li><span class="feature-check">✓</span><span>Personal Sales, Capital & Net Profit Dashboard</span></li>
-          <li><span class="feature-check">✓</span><span>Daily, Weekly & Monthly Revenue Charts</span></li>
-          <li><span class="feature-check">✓</span><span>Sales Log (Add Sale, Bulk Add & Search)</span></li>
-          <li><span class="feature-check">✓</span><span>Product Catalog (Cost, Sell Price & Profit)</span></li>
-          <li><span class="feature-check">✓</span><span>One-Click CSV Export & Dark/Light Theme</span></li>
-        </ul>
-      </div>
-      <div class="plan-actions">
-        <a href="sales-tracker.html" class="btn-demo">Open Full Demo (₱80) →</a>
-        <button type="button" class="btn-preview" onclick="openInlinePreview('sales-tracker.html', 'Sales Tracker Only — ₱80')">Preview Here Below</button>
-      </div>
+  <!-- 4 Demo Tiers -->
+  <section id="demos" class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Interactive Demo Suite</span>
+      <h2 class="sec-title">Pick your tier &amp; test live.</h2>
+      <p class="sec-desc">Every demo comes pre-loaded with sample data. Add sales, upload receipt photos, test salary splits, and click slots right now.</p>
     </div>
 
-    <!-- TIER 2: 120 -->
-    <div class="plan-card">
-      <div>
-        <span class="plan-badge">Tier 2 • Team + Salary ★</span>
-        <h2 class="plan-name">Sales Tracker + Salary Tracker</h2>
-        <div class="plan-price-row">
-          <span class="plan-currency">₱</span>
-          <span class="plan-price">120</span>
-          <span class="plan-old-price">₱150</span>
-          <span class="plan-save-tag">POPULAR</span>
+    <div class="tiers">
+      <!-- Tier 1 -->
+      <article class="glass lift tier">
+        <div>
+          <div class="tier-top">
+            <span class="muted" style="font-size:12px;font-weight:700;color:var(--muted)">TIER 01 • SOLO STARTER</span>
+            <span class="tier-badge">Starter</span>
+          </div>
+          <h3 class="tier-name">Sales Tracker Only</h3>
+          <div class="tier-price"><span class="now">₱80</span><span class="was">₱100</span><span class="once">Promo</span></div>
+          <p class="tier-desc">Clean, fast personal sales, capital, and net profit tracking built for solo sellers.</p>
+          <ul class="feat-list">
+            <li><span class="chk">✓</span>Personal Sales, Capital &amp; Net Profit Dashboard</li>
+            <li><span class="chk">✓</span>Daily, Weekly &amp; Monthly Revenue Charts</li>
+            <li><span class="chk">✓</span>Sales Log (Add Sale, Bulk Add &amp; Search)</li>
+            <li><span class="chk">✓</span><span><span class="new-tag">NEW</span>Buyer Receipt Photo Upload &amp; Viewer (🧾)</span></li>
+            <li><span class="chk">✓</span>Product Catalog (Cost, Sell Price &amp; Profit)</li>
+            <li><span class="chk">✓</span>One-Click CSV Export &amp; Dark/Light Theme</li>
+          </ul>
         </div>
-        <p class="plan-desc">
-          Your sales and admin sales with automatic salary computation based on your commission brackets.
-        </p>
-        <ul class="feature-list">
-          <li><span class="feature-check">✓</span><span>Everything in <strong>Sales Tracker Only (₱80)</strong></span></li>
-          <li><span class="feature-check">✓</span><span><span class="feature-plus">+ NEW</span>Owner & Admin Profiles + Role Views</span></li>
-          <li><span class="feature-check">✓</span><span><span class="feature-plus">+ NEW</span>Auto Salary Formula (<code>Profit × Rate%</code>)</span></li>
-          <li><span class="feature-check">✓</span><span>Commission Brackets & Salary Simulator</span></li>
-          <li><span class="feature-check">✓</span><span>Admin Performance, Payouts & History</span></li>
-        </ul>
-      </div>
-      <div class="plan-actions">
-        <a href="sales-salary.html" class="btn-demo">Open Full Demo (₱120) →</a>
-        <button type="button" class="btn-preview" onclick="openInlinePreview('sales-salary.html', 'Sales Tracker + Salary Tracker — ₱120')">Preview Here Below</button>
-      </div>
-    </div>
+        <div class="tier-actions">
+          <a href="sales-tracker.html" class="btn btn-primary">Open Demo (₱80) →</a>
+          <button class="btn btn-ghost" onclick="loadPreview('sales-tracker.html', 'Tier 1 • Sales Tracker Only (₱80)', 0)">Preview Below ↓</button>
+        </div>
+      </article>
 
-    <!-- TIER 3: 160 -->
-    <div class="plan-card">
-      <div>
-        <span class="plan-badge">Tier 3 • + Inventory</span>
-        <h2 class="plan-name">Sales, Inventory & Salary</h2>
-        <div class="plan-price-row">
-          <span class="plan-currency">₱</span>
-          <span class="plan-price">160</span>
-          <span class="plan-old-price">₱200</span>
-          <span class="plan-save-tag">PRO</span>
+      <!-- Tier 2 -->
+      <article class="glass lift tier">
+        <div>
+          <div class="tier-top">
+            <span style="font-size:12px;font-weight:700;color:var(--muted)">TIER 02 • TEAM + SALARY</span>
+            <span class="tier-badge">Popular ★</span>
+          </div>
+          <h3 class="tier-name">Sales + Salary Tracker</h3>
+          <div class="tier-price"><span class="now">₱120</span><span class="was">₱150</span><span class="once">Promo</span></div>
+          <p class="tier-desc">Track your sales and admin sales with automatic salary computation from commission brackets.</p>
+          <ul class="feat-list">
+            <li><span class="chk">✓</span>Everything in Sales Tracker Only (₱80)</li>
+            <li><span class="chk">✓</span><span><span class="new-tag">NEW</span>Owner &amp; Admin Profiles + Role Views</span></li>
+            <li><span class="chk">✓</span><span><span class="new-tag">NEW</span>Auto Salary Formula (Profit × Rate%)</span></li>
+            <li><span class="chk">✓</span>Commission Brackets &amp; Salary Simulator</li>
+            <li><span class="chk">✓</span>Admin Performance, Payouts &amp; History</li>
+          </ul>
         </div>
-        <p class="plan-desc">
-          Adds full Account Inventory so you can track your in-stock and sold accounts alongside team sales & salary.
-        </p>
-        <ul class="feature-list">
-          <li><span class="feature-check">✓</span><span>Everything in <strong>Sales + Salary (₱120)</strong></span></li>
-          <li><span class="feature-check">✓</span><span><span class="feature-plus">+ NEW</span>Account Inventory Tracker (In Stock / Sold)</span></li>
-          <li><span class="feature-check">✓</span><span><span class="feature-plus">+ NEW</span>Link Sales to Inventory Accounts</span></li>
-          <li><span class="feature-check">✓</span><span>Auto-Update Sold Account Status</span></li>
-          <li><span class="feature-check">✓</span><span>Per-Account Revenue & Buyer Tracking</span></li>
-        </ul>
-      </div>
-      <div class="plan-actions">
-        <a href="sales-inventory-salary.html" class="btn-demo">Open Full Demo (₱160) →</a>
-        <button type="button" class="btn-preview" onclick="openInlinePreview('sales-inventory-salary.html', 'Sales, Inventory & Salary — ₱160')">Preview Here Below</button>
-      </div>
-    </div>
+        <div class="tier-actions">
+          <a href="sales-salary.html" class="btn btn-primary">Open Demo (₱120) →</a>
+          <button class="btn btn-ghost" onclick="loadPreview('sales-salary.html', 'Tier 2 • Sales + Salary (₱120)', 1)">Preview Below ↓</button>
+        </div>
+      </article>
 
-    <!-- TIER 4: 200 -->
-    <div class="plan-card featured">
-      <div>
-        <span class="plan-badge">Tier 4 • Best Value 🔥</span>
-        <h2 class="plan-name">Sales, Inventory, Slot & Salary</h2>
-        <div class="plan-price-row">
-          <span class="plan-currency">₱</span>
-          <span class="plan-price">200</span>
-          <span class="plan-old-price">₱250</span>
-          <span class="plan-save-tag">ALL-IN-ONE</span>
+      <!-- Tier 3 -->
+      <article class="glass lift tier">
+        <div>
+          <div class="tier-top">
+            <span style="font-size:12px;font-weight:700;color:var(--muted)">TIER 03 • + INVENTORY</span>
+            <span class="tier-badge">Pro</span>
+          </div>
+          <h3 class="tier-name">Sales, Inventory &amp; Salary</h3>
+          <div class="tier-price"><span class="now">₱160</span><span class="was">₱200</span><span class="once">Promo</span></div>
+          <p class="tier-desc">Full account inventory management alongside team sales, receipts, and automated salaries.</p>
+          <ul class="feat-list">
+            <li><span class="chk">✓</span>Everything in Sales + Salary (₱120)</li>
+            <li><span class="chk">✓</span><span><span class="new-tag">NEW</span>Account Inventory Tracker (In Stock / Sold)</span></li>
+            <li><span class="chk">✓</span><span><span class="new-tag">NEW</span>Link Sales Directly to Inventory Accounts</span></li>
+            <li><span class="chk">✓</span>Low-Stock Alerts &amp; Expiry Monitoring</li>
+            <li><span class="chk">✓</span>Full Restock &amp; Sold History Logs</li>
+          </ul>
         </div>
-        <p class="plan-desc">
-          Includes Entertainment / Profile Slot Trackers — track every profile and shared slot (if one profile is sold as shared).
-        </p>
-        <ul class="feature-list">
-          <li><span class="feature-check">✓</span><span>Everything in <strong>Sales, Inventory & Salary</strong></span></li>
-          <li><span class="feature-check">✓</span><span><span class="feature-plus">+ NEW</span>Entertainment Profile Slot Tracker (Profile 1–5+)</span></li>
-          <li><span class="feature-check">✓</span><span><span class="feature-plus">+ NEW</span>Shared Profile Slots (Slot 1/2 & 2/2 Tracking)</span></li>
-          <li><span class="feature-check">✓</span><span>Click Any Open Slot to Sell & Assign Buyer</span></li>
-          <li><span class="feature-check">✓</span><span>Subscription Products with Profile Availability</span></li>
-        </ul>
-      </div>
-      <div class="plan-actions">
-        <a href="sales-inventory-slot-salary.html" class="btn-demo">Open Full Demo (₱200) →</a>
-        <button type="button" class="btn-preview" onclick="openInlinePreview('sales-inventory-slot-salary.html', 'Sales, Inventory, Slot & Salary — ₱200')">Preview Here Below</button>
-      </div>
-    </div>
-  </main>
+        <div class="tier-actions">
+          <a href="sales-inventory-salary.html" class="btn btn-primary">Open Demo (₱160) →</a>
+          <button class="btn btn-ghost" onclick="loadPreview('sales-inventory-salary.html', 'Tier 3 • Sales, Inventory & Salary (₱160)', 2)">Preview Below ↓</button>
+        </div>
+      </article>
 
-  <!-- Inline Preview Frame -->
-  <section id="inlinePreviewSection" class="preview-section">
-    <div class="preview-frame-card">
-      <div class="preview-bar">
-        <div class="preview-title">
-          <span style="width:10px; height:10px; border-radius:50%; background:var(--primary); display:inline-block;"></span>
-          <span id="inlinePreviewTitle">Live Preview</span>
+      <!-- Tier 4 Featured -->
+      <article class="glass lift tier featured">
+        <div>
+          <div class="tier-top">
+            <span style="font-size:12px;font-weight:700;color:var(--accent-2)">TIER 04 • BEST VALUE 🔥</span>
+            <span class="tier-badge">All-In-One</span>
+          </div>
+          <h3 class="tier-name">Sales, Inventory, Slot &amp; Salary</h3>
+          <div class="tier-price"><span class="now">₱200</span><span class="was">₱250</span><span class="once">Promo</span></div>
+          <p class="tier-desc">The complete flagship system — includes Entertainment Profile Slot Trackers &amp; Shared 1/2 &amp; 2/2 slots.</p>
+          <ul class="feat-list">
+            <li><span class="chk">✓</span>Everything in Sales, Inventory &amp; Salary (₱160)</li>
+            <li><span class="chk">✓</span><span><span class="new-tag">NEW</span>Entertainment Profile Slot Tracker (Profile 1–5+)</span></li>
+            <li><span class="chk">✓</span><span><span class="new-tag">NEW</span>Shared Profile Slots (Slot 1/2 &amp; 2/2 Tracking)</span></li>
+            <li><span class="chk">✓</span>Click Any Open Slot to Sell &amp; Assign Buyer</li>
+            <li><span class="chk">✓</span>Subscription Products w/ Live Profile Availability</li>
+          </ul>
         </div>
-        <div style="display:flex; gap:8px;">
-          <a id="inlineOpenFullLink" href="sales-tracker.html" class="quick-pill" style="padding:5px 12px;">Open Full Screen ↗</a>
-          <button type="button" class="quick-pill" style="padding:5px 12px; cursor:pointer;" onclick="closeInlinePreview()">✕ Close Preview</button>
+        <div class="tier-actions">
+          <a href="sales-inventory-slot-salary.html" class="btn btn-primary">Open Demo (₱200) →</a>
+          <button class="btn btn-ghost" onclick="loadPreview('sales-inventory-slot-salary.html', 'Tier 4 • All-in-One Slot Tracker (₱200)', 3)">Preview Below ↓</button>
         </div>
-      </div>
-      <iframe id="inlinePreviewFrame" class="preview-iframe" src="about:blank"></iframe>
+      </article>
     </div>
   </section>
 
-  <footer class="footer">
-    Aab Khan — Sales, Inventory, Slot & Salary Tracker Demos
+  <!-- Live Interactive Browser Frame -->
+  <section id="preview" class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Interactive Sandbox</span>
+      <h2 class="sec-title">Test it right here.</h2>
+      <p class="sec-desc">Switch between all 4 systems or toggle Desktop / Mobile view instantly.</p>
+    </div>
+    <div class="preview-tabs" id="ptabs">
+      <button class="ptab" onclick="loadPreview('sales-tracker.html', 'Tier 1 • Sales Tracker Only (₱80)', 0, true)">1. Sales (₱80)</button>
+      <button class="ptab" onclick="loadPreview('sales-salary.html', 'Tier 2 • Sales + Salary (₱120)', 1, true)">2. + Salary (₱120)</button>
+      <button class="ptab" onclick="loadPreview('sales-inventory-salary.html', 'Tier 3 • Sales, Inventory & Salary (₱160)', 2, true)">3. + Inventory (₱160)</button>
+      <button class="ptab active" onclick="loadPreview('sales-inventory-slot-salary.html', 'Tier 4 • All-in-One Slot Tracker (₱200)', 3, true)">4. All-in-One (₱200)</button>
+    </div>
+    <div class="glass browser-frame">
+      <div class="browser-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="url-bar" id="urlLabel">Tier 4 • All-in-One Slot Tracker (₱200)</div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-sm" id="viewDesk" onclick="setFrameMode('desk')">Desktop</button>
+          <button class="btn btn-ghost btn-sm" id="viewMob" onclick="setFrameMode('mob')">Mobile</button>
+          <a href="sales-inventory-slot-salary.html" id="openFullBtn" target="_blank" class="btn btn-primary btn-sm">Fullscreen ↗</a>
+        </div>
+      </div>
+      <div class="frame-body" id="frameBody">
+        <iframe id="demoFrame" src="sales-inventory-slot-salary.html" title="Live Tracker Demo"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Comparison -->
+  <section id="compare" class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Side by Side</span>
+      <h2 class="sec-title">Compare every tier.</h2>
+    </div>
+    <div class="glass table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Tier 1<br><span style="color:var(--accent-2)">₱80</span></th>
+            <th>Tier 2<br><span style="color:var(--accent-2)">₱120</span></th>
+            <th>Tier 3<br><span style="color:var(--accent-2)">₱160</span></th>
+            <th>Tier 4<br><span style="color:var(--ok)">₱200 ★</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Sales, Capital &amp; Net Profit Charts</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Buyer Receipt Photo Upload (🧾)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>CSV Export &amp; Dark / Light Theme</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Admin Profiles &amp; Auto Salary Brackets</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Account Inventory (In Stock / Sold)</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Entertainment Profile Slots (1–5+)</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Shared Slots (Slot 1/2 &amp; 2/2)</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Simple Setup</span>
+      <h2 class="sec-title">Live in 3 quick steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="glass lift step"><div class="step-num">01</div><h3>Pick your tier</h3><p>Test all 4 demos above and choose the exact dashboard your shop needs — solo or full team.</p></div>
+      <div class="glass lift step"><div class="step-num">02</div><h3>Send your branding</h3><p>Share your shop name, preferred accent color, admin names, and commission rates (if applicable).</p></div>
+      <div class="glass lift step"><div class="step-num">03</div><h3>Launch &amp; track</h3><p>Receive your ready-to-use tracker — works smoothly on both mobile and desktop, 24/7.</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="container">
+    <div class="sec-head">
+      <span class="sec-tag">Questions</span>
+      <h2 class="sec-title">Frequently asked.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="glass faq" open>
+        <summary>Can I upload and double-check buyer receipt photos?</summary>
+        <p>Yes! Every tier now includes built-in Buyer Receipt Photo Upload &amp; Viewer (🧾) so you can attach GCash/Maya screenshots directly to each sale and inspect them inside the tracker without switching Telegram channels.</p>
+      </details>
+      <details class="glass faq">
+        <summary>Does this work on iPhone, Android, and Laptop?</summary>
+        <p>100%. Every layout is fully responsive and tested for both mobile phones and desktop monitors. Try the Mobile toggle in the Live Preview sandbox above.</p>
+      </details>
+      <details class="glass faq">
+        <summary>Can you combine this with a private Telegram StockVault bot?</summary>
+        <p>Yes! We also offer custom 2-in-1 Telegram StockVault + Sales Tracker bots tailored to your exact shop workflow, order forms, and monitoring forms.</p>
+      </details>
+      <details class="glass faq">
+        <summary>Can I customize colors, shop name, and commission rates?</summary>
+        <p>Absolutely — you can pick your brand colors, custom logo/title, admin roles, product list, and exact salary brackets.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="container">
+    <div class="glass closing">
+      <h2>Ready to upgrade your shop?</h2>
+      <p>Message on Telegram to grab your custom-branded tracker dashboard or pair it with a private 2-in-1 Telegram bot.</p>
+      <div class="hero-cta" style="margin-bottom:0">
+        <a href="https://t.me/itsmeaab" target="_blank" class="btn btn-primary">DM @itsmeaab on Telegram ↗</a>
+        <a href="#preview" class="btn btn-ghost">Test Live Preview ↑</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    Aab Khan Studio • Sales, Inventory, Profile-Slot &amp; Salary Tracker Systems
   </footer>
 
   <script>
-    (function initTheme() {
-      const saved = localStorage.getItem('aab_demo_theme') || 'dark';
-      document.documentElement.classList.toggle('dark', saved === 'dark');
-      const savedAccent = localStorage.getItem('aab_demo_accent') || 'violet';
-      setAccent(savedAccent);
-      updateIcons();
-    })();
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('studio-theme');
+    if (savedTheme === 'light') { html.classList.add('light'); themeBtn.textContent = '🌙'; }
+    themeBtn.onclick = () => {
+      html.classList.toggle('light');
+      const isLight = html.classList.contains('light');
+      themeBtn.textContent = isLight ? '🌙' : '☀️';
+      localStorage.setItem('studio-theme', isLight ? 'light' : 'dark');
+    };
 
-    function setAccent(accent) {
-      document.documentElement.setAttribute('data-accent', accent);
-      localStorage.setItem('aab_demo_accent', accent);
-      document.querySelectorAll('.swatch-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-swatch') === accent);
+    const savedAccent = localStorage.getItem('studio-accent') || 'violet';
+    if (savedAccent !== 'violet') html.setAttribute('data-accent', savedAccent);
+    document.querySelectorAll('.sw').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.set === savedAccent);
+      btn.onclick = () => {
+        const a = btn.dataset.set;
+        if (a === 'violet') html.removeAttribute('data-accent');
+        else html.setAttribute('data-accent', a);
+        localStorage.setItem('studio-accent', a);
+        document.querySelectorAll('.sw').forEach(b => b.classList.toggle('active', b === btn));
+      };
+    });
+
+    function loadPreview(url, label, idx, noScroll) {
+      document.getElementById('demoFrame').src = url;
+      document.getElementById('urlLabel').textContent = label;
+      document.getElementById('openFullBtn').href = url;
+      document.querySelectorAll('#ptabs .ptab').forEach((t, i) => t.classList.toggle('active', i === idx));
+      if (!noScroll) document.getElementById('preview').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function setFrameMode(mode) {
+      const body = document.getElementById('frameBody');
+      body.classList.toggle('mobile', mode === 'mob');
+    }
+
+    // 1. Live Scroll Progress Bar
+    const prog = document.getElementById('scrollProg');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    }, { passive: true });
+
+    // 2. Cursor-Tracking Mirror Spotlight on every glass card
+    document.querySelectorAll('.glass.lift').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
       });
-      const frame = document.getElementById('inlinePreviewFrame');
-      if (frame && frame.contentWindow && frame.contentDocument) {
-        try {
-          frame.contentDocument.documentElement.setAttribute('data-accent', accent);
-        } catch (e) {}
-      }
-    }
-
-    function updateIcons() {
-      const isDark = document.documentElement.classList.contains('dark');
-      document.getElementById('moonIcon').style.display = isDark ? 'block' : 'none';
-      document.getElementById('sunIcon').style.display = isDark ? 'none' : 'block';
-    }
-
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('aab_demo_theme', isDark ? 'dark' : 'light');
-      updateIcons();
     });
 
-    function openInlinePreview(url, title) {
-      const sec = document.getElementById('inlinePreviewSection');
-      const frame = document.getElementById('inlinePreviewFrame');
-      document.getElementById('inlinePreviewTitle').textContent = title;
-      document.getElementById('inlineOpenFullLink').href = url;
-      frame.src = url;
-      sec.classList.add('active');
-      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function closeInlinePreview() {
-      const sec = document.getElementById('inlinePreviewSection');
-      const frame = document.getElementById('inlinePreviewFrame');
-      frame.src = 'about:blank';
-      sec.classList.remove('active');
-    }
+    // 3. Smooth Scroll-Reveal Animations
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.b-card, .tier, .step, .faq, .closing, .browser-frame, .table-wrap').forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = ((idx % 4) * 60) + 'ms';
+      io.observe(el);
+    });
   </script>
-
-<div id="mg-palette" title="Switch Studio glass color (Alt+G to hide/show)">
-  <button style="background:#0ea5e9" data-mgt="cyan" aria-label="Cyan"></button>
-  <button style="background:#8b5cf6" data-mgt="violet" aria-label="Violet"></button>
-  <button style="background:#10b981" data-mgt="emerald" aria-label="Emerald"></button>
-  <button style="background:#f59e0b" data-mgt="gold" aria-label="Gold"></button>
-  <button style="background:#f43f5e" data-mgt="rose" aria-label="Rose"></button>
-  <button style="background:#6366f1" data-mgt="midnight" aria-label="Midnight"></button>
-</div>
-<script id="mg-studio-fx">
-(function(){
-  var key = 'mg-theme-studio-v2';
-  var cur = localStorage.getItem(key) || 'violet';
-  document.documentElement.setAttribute('data-mg-theme', cur);
-  var pal = document.getElementById('mg-palette');
-  var btns = pal ? pal.querySelectorAll('button') : [];
-  function sync(t){ btns.forEach(function(b){ b.classList.toggle('active', b.dataset.mgt === t); }); }
-  sync(cur);
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var t = b.dataset.mgt;
-      document.documentElement.setAttribute('data-mg-theme', t);
-      localStorage.setItem(key, t);
-      sync(t);
-    });
-  });
-  document.addEventListener('pointermove', function(e){
-    var c = e.target && e.target.closest ? e.target.closest('.kpi-card,.stat-card,.account-card,.slot-card,.profile-card') : null;
-    if (!c) return;
-    var r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }, {passive:true});
-  document.addEventListener('keydown', function(e){
-    if (e.altKey && e.key.toLowerCase() === 'g' && pal) {
-      pal.style.display = pal.style.display === 'none' ? 'flex' : 'none';
-    }
-  });
-})();
-</script>
 </body>
 </html>
